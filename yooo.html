@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>beby💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.hidden{display:none}
+
+/* LOCK SCREEN */
+#lock{
+  position:fixed;
+  inset:0;
+  background:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+  transition:opacity .6s ease, transform .6s ease;
+}
+
+#lock.fade-out{
+  opacity:0;
+  transform:scale(1.05);
+}
+
+#lock h2{margin-bottom:10px;color:#e63946}
+
+#lock input{
+  padding:12px;
+  width:220px;
+  border-radius:25px;
+  border:1px solid #ccc;
+  text-align:center;
+  font-size:16px;
+}
+
+#lock button{
+  margin-top:12px;
+  padding:12px 26px;
+  border-radius:25px;
+  border:none;
+  background:#e63946;
+  color:white;
+  font-size:16px;
+}
+
+#loading{
+  margin-top:20px;
+  text-align:center;
+}
+
+.loader{
+  font-size:26px;
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%{opacity:.3}
+  50%{opacity:1}
+  100%{opacity:.3}
+}
+
+/* CARD */
+.card{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  width:90%;
+  max-width:350px;
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+h1{color:#e63946;margin-bottom:20px}
+
+button{
+  padding:12px 24px;
+  margin:8px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+}
+
+#yes{background:#e63946;color:white}
+#no{background:#ccc}
+
+#message{
+  margin-top:15px;
+  color:#e63946;
+  display:none;
+  font-size:18px;
+}
+
+/* HEARTS & FIREWORKS */
+.heart,.firework{
+  position:absolute;
+  animation:float 4s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 LOCK SCREEN -->
+<div id="lock">
+  <h2>Enter the secret password 💌</h2>
+  <input id="pass" type="password" placeholder="Password">
+  <button id="unlockBtn">Unlock 💖</button>
+
+  <div id="loading" class="hidden">
+    <p>Unlocking your heart… 💕</p>
+    <div class="loader">💗 💗 💗</div>
+  </div>
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<!-- 💘 CARD -->
+<div class="card hidden" id="card">
+  <!-- CHANGE NAME HERE -->
+  <h1>Will you be my Valentine,loo? 💖</h1>
+
+  <button id="yes">Yes 💕</button>
+  <button id="no">No 😢</button>
+
+  <div id="message">YAYYYY 💗 I love you 😍</div>
+
+  <button id="share">Share on WhatsApp 💬</button>
+</div>
+
+<script>
+// 🔑 CHANGE PASSWORD HERE (lowercase, no emojis)
+const PASSWORD = "love123";
+
+const lock = document.getElementById("lock");
+const card = document.getElementById("card");
+const music = document.getElementById("music");
+const loading = document.getElementById("loading");
+
+// UNLOCK
+document.getElementById("unlockBtn").addEventListener("click", () => {
+  const entered = document.getElementById("pass").value.trim();
+
+  if(entered === PASSWORD){
+    loading.classList.remove("hidden");
+
+    setTimeout(()=>{
+      lock.classList.add("fade-out");
+      music.play();
+
+      setTimeout(()=>{
+        lock.style.display="none";
+        card.classList.remove("hidden");
+      },600);
+
+    },1200);
+  } else {
+    alert("Wrong password 💔");
+    document.getElementById("pass").value="";
+  }
+});
+
+// NO BUTTON RUNS
+document.getElementById("no").onmouseover = function(){
+  this.style.position="absolute";
+  this.style.left=Math.random()*(window.innerWidth-100)+"px";
+  this.style.top=Math.random()*(window.innerHeight-50)+"px";
+};
+
+// YES = FIREWORKS
+document.getElementById("yes").onclick = ()=>{
+  document.getElementById("message").style.display="block";
+  for(let i=0;i<20;i++){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.innerHTML="🎆";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),3000);
+  }
+};
+
+// FLOATING HEARTS
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💗";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+},400);
+
+// WHATSAPP SHARE
+document.getElementById("share").onclick=()=>{
+  const text="I said YES 💖 Will you be my Valentine?";
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+};
+</script>
+
+</body>
+</html>
+			
